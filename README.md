@@ -1,2 +1,3 @@
 # Search_Engine
-"Search Engine with web crawler"
+
+Motor de búsqueda distribuido, ajustable a todo local y escalable

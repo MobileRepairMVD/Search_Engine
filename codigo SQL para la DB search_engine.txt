@@ -1,0 +1,57 @@
+codigo SQL para la DB search_engine
+
+CREATE TABLE IF NOT EXISTS pages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    url VARCHAR(2083) NOT NULL UNIQUE,
+    title TEXT,
+    description TEXT,
+    content LONGTEXT,
+    last_indexed DATETIME,
+    type ENUM('web', 'pdf', 'doc', 'image', 'video') DEFAULT 'web',
+    visits INT NOT NULL DEFAULT 0,
+    FULLTEXT KEY ft_index (title, description, content)
+) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+
+CREATE TABLE IF NOT EXISTS images (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    page_url VARCHAR(2083),
+    image_url VARCHAR(2083) NOT NULL,
+    alt_text TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_image (page_url, image_url)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE IF NOT EXISTS images (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    page_url VARCHAR(2083) NOT NULL,
+    image_url VARCHAR(2083) NOT NULL,
+    alt_text TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_image (page_url, image_url)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+ALTER TABLE pages ADD COLUMN visits INT DEFAULT 0;
+
+
+CREATE TABLE IF NOT EXISTS pages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    url VARCHAR(2083) NOT NULL UNIQUE,
+    title TEXT,
+    description TEXT,
+    content LONGTEXT,
+    last_indexed DATETIME,
+    visits INT DEFAULT 0,
+    type VARCHAR(50),
+    FULLTEXT KEY ft_index (title, description, content)
+);
+
+CREATE TABLE IF NOT EXISTS images (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    page_url VARCHAR(2083),
+    image_url VARCHAR(2083),
+    alt_text TEXT,
+    indexed_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
